@@ -16,3 +16,27 @@
 @media(prefers-reduced-motion:reduce){.sl-panel *{scroll-behavior:auto!important;transition:none!important}}
 @media(max-width:760px){#sl-reveal{grid-column:1/-1}.sl-price-grid{grid-template-columns:1fr}.sl-token{min-height:54px}}
 @media(max-width:760px){.sl-placeholder{padding:0}.sl-box:has(#sl-result[hidden]){display:none}.sl-grid:has(#sl-result:not([hidden])) .sl-box{display:block}}
+
+/* Result feedback: separate the visitor's choices from the illustrative recommendation. */
+#sl-result-title{scroll-margin-top:90px}
+.sl-result-summary{font-size:1.22rem;color:var(--sl-ivory)!important;letter-spacing:-.02em}
+.sl-result-summary[data-perfect=true]{color:var(--sl-mint)!important}
+.sl-score-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.sl-score-grid>div{padding:10px;border:1px solid #3b5969;background:#0b1b2b;border-radius:8px;min-width:0}
+.sl-score-grid span{display:block;color:var(--sl-muted);font-size:.76rem;line-height:1.35}
+.sl-score-grid b{display:block;color:var(--sl-mint);font-size:1.3rem;margin-top:4px}
+.sl-feedback{font-size:.88rem;line-height:1.5}
+.sl-prompt-label{font-weight:800;margin-top:18px;font-size:.91rem;line-height:1.3}
+.sl-prompt-label span{display:block;font-size:.72rem;font-weight:500;color:var(--sl-muted);margin-top:3px}
+.sl-user-prompt{border-left-color:#a7bad0}
+.sl-prompt{margin:8px 0 16px}
+.sl-reasons li{padding-left:10px;border-left:2px solid #4ef0c5}
+.sl-reasons li[data-verdict=missed],.sl-reasons li[data-verdict=unneeded]{border-left-color:#ffcb82}
+.sl-correct,.sl-incorrect{display:block;font-weight:700;font-size:.79rem;margin:4px 0}
+.sl-correct,.sl-token small.sl-correct{color:var(--sl-mint)}
+.sl-incorrect,.sl-token small.sl-incorrect{color:#ffd398}
+.sl-token[data-verdict=correct]::before{content:'✓';border-color:var(--sl-mint);background:var(--sl-mint);color:#071424}
+.sl-token[data-verdict=missed]::before,.sl-token[data-verdict=unneeded]::before{content:'!';border-color:#ffcb82;background:#ffcb82;color:#071424}
+.sl-actions:has(#sl-reveal[hidden]){display:none}
+#sl-results-actions{margin-bottom:12px}
+@media(max-width:360px){.sl-score-grid{grid-template-columns:1fr}}
