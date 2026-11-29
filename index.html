@@ -11,13 +11,15 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Cracked Sky Studio">
-  <meta property="og:description" content="Practical software. Built around real problems.">
+  <meta property="og:title" content="Cracked Sky Studio | The Sentinel Challenge">
+  <meta property="og:description" content="Try fictional prompts and decide what AI actually needs. A development preview from Cracked Sky Studio.">
   <meta property="og:url" content="https://crackedskystudio.com/">
-  <meta property="og:image" content="https://crackedskystudio.com/assets/cracked-sky-og.jpg">
+  <meta property="og:image" content="https://crackedskystudio.com/assets/sentinel-challenge-og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/styles.css">
   <script src="/script.js" defer></script>
+  <link rel="stylesheet" href="./sentinel-challenge.css">
+  <script src="./sentinel-challenge.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -36,7 +38,7 @@
       <span class="brand-name"><strong>CRACKED SKY</strong><small>STUDIO</small></span>
     </a>
     <nav aria-label="Primary navigation">
-      <a href="#products">Products</a>
+      <a href="#products">Sentinel Local</a>
       <a href="#studio">Studio</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -50,22 +52,57 @@
         <p class="tagline">Practical software. Built around real problems.</p>
         <p class="hero-copy">Independent software products, thoughtfully built from the problem outward.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="#products">Explore the studio</a>
+          <a class="button button-primary" href="#challenge">Try Sentinel Challenge</a>
           <a class="button button-ghost" href="mailto:robert@crackedskystudio.com">Get in touch</a>
         </div>
       </div>
     </section>
 
     <section class="section products" id="products" aria-labelledby="products-title">
-      <div class="glass-panel current-work">
-        <div class="section-heading">
-          <p class="eyebrow">Current work</p>
-          <h2 id="products-title">Something new is taking shape.</h2>
-          <p>Our first product is in active development and testing. More when it's ready.</p>
+      <div class="sl-panel">
+        <div class="sl-top">
+          <img class="sl-lockup" src="./assets/sentinel-lockup-dark.svg" alt="Sentinel Local — by Cracked Sky Studio">
+          <span class="sl-status">Development preview</span>
         </div>
-        <div class="status-row">
-          <span class="status-dot"></span>
-          <span>In development</span>
+        <div class="sl-intro">
+          <div>
+            <div class="sl-kicker">The Sentinel Challenge · Designed for under 60 seconds</div>
+            <h2 id="products-title">Share the question.<br><em>Not your identity.</em></h2>
+            <p>What does AI actually need to answer your question? Try a fictional example and decide what details should stay out.</p>
+            <a class="sl-btn" href="#challenge">Take the free challenge <span aria-hidden="true">↓</span></a>
+            <p class="sl-note">No registration. No uploads. No real information. Intended product concept, not a live application scan.</p>
+          </div>
+          <div class="sl-intro-art" aria-hidden="true">
+            <img src="./assets/gateway-mark-dark.svg" alt="">
+            <div class="sl-art-caption">USE AI. SHARE LESS.</div>
+          </div>
+        </div>
+        <div class="sl-card" id="challenge">
+          <div class="sl-head"><div><div class="sl-kicker">Try it yourself</div><h3>Choose what to leave out.</h3></div><span class="sl-meta">3 FICTIONAL SCENARIOS</span></div>
+          <p>Tap each detail you think the AI does <strong>not</strong> need. Reveal a suggested minimized prompt and compare your choices.</p>
+          <div class="sl-scenarios" role="group" aria-label="Choose a fictional scenario">
+            <button class="sl-scenario" data-sl-scenario="0" aria-pressed="true" type="button">Small business</button>
+            <button class="sl-scenario" data-sl-scenario="1" aria-pressed="false" type="button">Freelance work</button>
+            <button class="sl-scenario" data-sl-scenario="2" aria-pressed="false" type="button">Everyday AI</button>
+          </div>
+          <div class="sl-grid">
+            <div class="sl-box"><h4>Your fictional AI task</h4><p class="sl-task" id="sl-task"></p><div id="sl-fields" class="sl-fields" aria-label="Details to review"></div><p id="sl-count" class="sl-meta" aria-live="polite">0 selected</p></div>
+            <div class="sl-box"><h4>Suggested minimized prompt</h4><div id="sl-placeholder" class="sl-placeholder"><p>Select the details you would remove, then reveal the example to see what an AI actually needs for this task.</p><div class="sl-kicker">Review. Refine. Decide.</div></div>
+              <div id="sl-result" hidden><p id="sl-summary" class="sl-result-summary" tabindex="-1"></p><div id="sl-minimized" class="sl-prompt"></div><ul id="sl-reasons" class="sl-reasons"></ul><p class="sl-note">Reasonable alternatives exist. Removing identifiers does not guarantee anonymity; context can still identify people.</p><a href="#purchase" class="sl-btn sl-btn-secondary">Explore Sentinel Local</a></div>
+            </div>
+          </div>
+          <div class="sl-actions"><button id="sl-reveal" class="sl-btn" type="button">Reveal the minimized prompt</button><button id="sl-retry" class="sl-btn sl-btn-secondary" type="button" hidden>Try again</button><button id="sl-next" class="sl-btn" type="button" hidden>Next scenario →</button></div>
+          <noscript><p>This scripted challenge needs JavaScript enabled. It uses entirely fictional information and does not send your choices anywhere.</p></noscript>
+          <p class="sl-warning">Illustrative, manually authored examples. This website challenge is not Sentinel Local, does not run a detection engine, and cannot certify information as safe to share.</p>
+        </div>
+        <div class="sl-card" id="purchase">
+          <div class="sl-kicker">Planned Windows release</div>
+          <h3>Sentinel Local</h3>
+          <p>We're developing a review-first workflow to help people decide what information to prepare before sharing it with AI. Our commercial release remains subject to technical validation.</p>
+          <div class="sl-price-grid"><div class="sl-price"><span>Planned founders price</span><b>C$14.99</b><small>First 100 qualifying purchases, subject to release and checkout validation.</small></div><div class="sl-price"><span>Planned regular price</span><b>C$24.99</b><small>One-time license for the purchased major version. No mandatory subscription planned.</small></div></div>
+          <div class="sl-purchase-steps" aria-label="Planned purchase and download journey"><div><b>1 · Confirm compatibility</b>Supported Windows versions and requirements will be published at release.</div><div><b>2 · Purchase a license</b>Approved payment route and terms are pending.</div><div><b>3 · Install and activate</b>Verified signed installer or Store listing will be linked when approved.</div></div>
+          <button class="sl-btn" type="button" disabled aria-disabled="true">Not yet available for purchase</button>
+          <p class="sl-note">No payment, download, registration, or collection of sensitive information is enabled. Exact license, support, refund and tax details will be available before sale.</p>
         </div>
       </div>
     </section>
